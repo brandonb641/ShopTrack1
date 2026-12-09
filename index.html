@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopTrack | Inventory & Sales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>ShopTrack</strong><small>Inventory Manager</small></div></div>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="products"><span>▤</span> Products</button>
+      <button class="nav-item" data-page="sales"><span>↗</span> Record a Sale</button>
+      <button class="nav-item" data-page="lowstock"><span>⚑</span> Low Stock</button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Local demo mode</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">SMALL BUSINESS MANAGEMENT</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="today" id="today-label"></span><button class="primary-btn" id="quick-add">＋ Add product</button></div>
+      </header>
+
+      <section class="page active" id="dashboard-page">
+        <div class="welcome"><div><h2>Good to see you!</h2><p>Here is an overview of your shop's activity.</p></div><span class="welcome-icon">▥</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon blue">▤</span></div><strong id="stat-products">0</strong><small>Products in your inventory</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Units in stock</span><span class="stat-icon purple">▦</span></div><strong id="stat-units">0</strong><small>Total quantity available</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Sales recorded</span><span class="stat-icon green">↗</span></div><strong id="stat-sales">0</strong><small>Completed sales</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Low-stock items</span><span class="stat-icon orange">⚑</span></div><strong id="stat-low">0</strong><small>Items with 5 or fewer units</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Recent products</h3><p>Your latest inventory items</p></div><button class="text-btn" data-goto="products">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody id="recent-products"></tbody></table></div></article>
+          <article class="panel tips-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Common tasks</p></div></div><button class="action-row" data-goto="products"><span class="action-symbol blue">＋</span><span><b>Add a product</b><small>Update your inventory</small></span><span class="arrow">›</span></button><button class="action-row" data-goto="sales"><span class="action-symbol green">↗</span><span><b>Record a sale</b><small>Reduce stock after a sale</small></span><span class="arrow">›</span></button><button class="action-row" data-goto="lowstock"><span class="action-symbol orange">⚑</span><span><b>Check low stock</b><small>See what needs restocking</small></span><span class="arrow">›</span></button></article>
+        </div>
+        <p class="footnote">ShopTrack demo · Your data is saved in this browser on this device.</p>
+      </section>
+
+      <section class="page" id="products-page">
+        <div class="section-toolbar"><div><h2>Product inventory</h2><p>Add, search and manage your shop products.</p></div><button class="primary-btn" id="add-product-btn">＋ Add product</button></div>
+        <div class="panel"><div class="table-toolbar"><input id="product-search" type="search" placeholder="Search by product name or ID..."><span id="product-count" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>Product ID</th><th>Product name</th><th>Price</th><th>Quantity</th><th>Status</th><th>Action</th></tr></thead><tbody id="products-table"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="sales-page">
+        <div class="section-toolbar"><div><h2>Record a sale</h2><p>Record a transaction and automatically update stock.</p></div></div>
+        <div class="form-layout">
+          <form class="panel form-panel" id="sale-form"><h3>New sale</h3><label for="sale-product">Product</label><select id="sale-product" required><option value="">Choose a product</option></select><label for="sale-quantity">Quantity sold</label><input id="sale-quantity" type="number" min="1" step="1" placeholder="Enter quantity" required><div class="sale-preview" id="sale-preview">Choose a product to see its available stock.</div><button class="primary-btn full-btn" type="submit">Record sale</button></form>
+          <div class="panel"><div class="panel-heading"><div><h3>Sales history</h3><p>Most recent sales appear first.</p></div><button class="secondary-btn" id="undo-sale">↶ Undo last sale</button></div><div id="sales-history" class="history-list"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="lowstock-page">
+        <div class="section-toolbar"><div><h2>Low-stock report</h2><p>Products with 5 or fewer units remaining.</p></div><span class="threshold-pill">Alert level: 5 units</span></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Product ID</th><th>Product name</th><th>Price</th><th>Quantity left</th><th>Status</th></tr></thead><tbody id="lowstock-table"></tbody></table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="product-dialog">
+    <form id="product-form" method="dialog" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">INVENTORY</p><h2>Add a product</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Close">×</button></div>
+      <label for="product-id">Product ID</label><input id="product-id" type="text" placeholder="e.g. P001" required>
+      <label for="product-name">Product name</label><input id="product-name" type="text" placeholder="e.g. Rice 1kg" required>
+      <div class="two-fields"><div><label for="product-price">Price (EC$)</label><input id="product-price" type="number" min="0" step="0.01" placeholder="0.00" required></div><div><label for="product-quantity">Quantity</label><input id="product-quantity" type="number" min="0" step="1" placeholder="0" required></div></div>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Cancel</button><button type="submit" class="primary-btn">Save product</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
