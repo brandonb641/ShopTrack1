@@ -1,2 +1,3 @@
 # ShopTrack
-A Small Business Inventory and Sales Management System developed using C++
+live Link 
+https://brandonb641.github.io/ShopTrack1/
